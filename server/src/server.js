@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use("/api/elders", require("../src/features/weather/elders"));
 
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, message: "FrostGuard server is running" });
