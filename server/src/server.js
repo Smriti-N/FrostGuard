@@ -8,6 +8,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/api/elders", require("../src/features/weather/elders"));
 app.use("/api/weather", require("../src/features/weather/weatherRoutes"));
+app.use("/api/alerts", require("./shared/alertRoutes"));
 
 app.get("/api/health", (req, res) => {
   res.json({ ok: true, message: "FrostGuard server is running" });
