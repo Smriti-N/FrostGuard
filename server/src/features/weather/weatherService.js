@@ -1,6 +1,7 @@
 const Elder = require("../../shared/models/Elder");
 const WeatherCheck = require("../../shared/models/WeatherCheck");
 
+const { sendAlert } = require("../../shared/alerts");
 async function getMinTemp(city) {
   const geoRes = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`
@@ -33,6 +34,17 @@ async function checkElderWeather(elderId) {
     thresholdC: elder.coldThresholdC,
     notified: false,
   });
+
+    if (isCold) {
+    await sendAlert({
+      elderId: elder._id,
+      type: "cold",
+      severity: "warning",
+      message: `Aaj ${elder.city} mein sabse kam temperature ${tempC}°C hai. ${elder.name} ko ghar ke andar rehne ki salah dein.`,
+    });
+    check.notified = true;
+    await check.save();
+  }
 
   return { check, isCold };
 }
